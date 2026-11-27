@@ -1,10 +1,10 @@
 {
   "name": "owasp-application-security-verification-standard",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "OWASP ASVS 5.0 code review and implementation guidance skill for Claude: all 345 requirements, level-scoped checklists, and verified requirement IDs.",
   "author": { "name": "Selim Ozbas", "url": "https://github.com/selimozbas" },
-  "homepage": "https://github.com/selimozbas/owasp-application-security-verification-standard-skill",
-  "repository": "https://github.com/selimozbas/owasp-application-security-verification-standard-skill",
+  "homepage": "https://github.com/selimozbas/asvs-claude-skill",
+  "repository": "https://github.com/selimozbas/asvs-claude-skill",
   "license": "CC-BY-SA-4.0",
   "keywords": ["security", "owasp", "asvs", "code-review", "appsec"]
 }

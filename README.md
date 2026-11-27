@@ -12,7 +12,7 @@ A Claude skill that reviews code and guides implementation against the **[OWASP 
 ### Claude Code (plugin)
 
 ```bash
-claude plugin marketplace add selimozbas/owasp-application-security-verification-standard-skill
+claude plugin marketplace add selimozbas/asvs-claude-skill
 ```
 
 ```bash
@@ -22,11 +22,11 @@ claude plugin install owasp-application-security-verification-standard@owasp-app
 ### Claude Code (manual)
 
 ```bash
-git clone https://github.com/selimozbas/owasp-application-security-verification-standard-skill.git
+git clone https://github.com/selimozbas/asvs-claude-skill.git
 ```
 
 ```bash
-cp -r owasp-application-security-verification-standard-skill/skills/owasp-application-security-verification-standard ~/.claude/skills/
+cp -r asvs-claude-skill/skills/owasp-application-security-verification-standard ~/.claude/skills/
 ```
 
 ### Claude.ai / Claude Desktop

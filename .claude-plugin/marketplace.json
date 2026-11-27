@@ -10,7 +10,7 @@
       "name": "owasp-application-security-verification-standard",
       "source": "./",
       "description": "OWASP ASVS 5.0 code review and implementation guidance skill.",
-      "version": "1.1.1"
+      "version": "1.1.2"
     }
   ]
 }
