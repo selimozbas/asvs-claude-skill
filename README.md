@@ -71,17 +71,6 @@ skills/asvs-review/
   references/              official ASVS 5.0.0 chapters V1–V17 + crypto appendix
 ```
 
-## Türkçe
-
-Bu repo, **OWASP ASVS 5.0** standardını bir Claude skill'ine dönüştürür. Claude'dan kodunuzu ASVS'ye göre incelemesini istediğinizde (ör. *"src/api klasörünü ASVS Level 2'ye göre incele"*), skill:
-
-1. Hedef seviyeyi (varsayılan L2) ve kapsamdaki bölümleri belirler,
-2. Kodu okuyup bulguları gerçek ASVS 5.0 gereksinim ID'leriyle eşleştirir (ID'ler ezberden değil, `asvs_lookup.py` ile doğrulanır),
-3. Kodda olmayan ama gereken kontrolleri (rate limiting, güvenlik loglaması, CSP vb.) eksik olarak raporlar,
-4. Koddan doğrulanamayan (altyapı/dokümantasyon) gereksinimleri ayrıca listeler.
-
-Kurulum için yukarıdaki **Install** bölümündeki komutları kullanın.
-
 ## License and attribution
 
 The ASVS requirement text in `skills/asvs-review/references/` is © OWASP Foundation, from [OWASP/ASVS](https://github.com/OWASP/ASVS) tag `v5.0.0`, used unmodified under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository, including the skill instructions and script, is distributed under the same license (see [LICENSE](LICENSE)).
