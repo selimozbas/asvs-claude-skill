@@ -1,4 +1,4 @@
-# ASVS Skill for Claude
+# OWASP Application Security Verification Standard (ASVS) Skill for Claude
 
 A Claude skill that reviews code and guides implementation against the **[OWASP Application Security Verification Standard (ASVS) 5.0](https://github.com/OWASP/ASVS)**.
 
@@ -16,7 +16,7 @@ claude plugin marketplace add selimozbas/asvs-claude-skill
 ```
 
 ```bash
-claude plugin install asvs@asvs-claude-skill
+claude plugin install owasp-application-security-verification-standard@asvs-claude-skill
 ```
 
 ### Claude Code (manual)
@@ -26,12 +26,12 @@ git clone https://github.com/selimozbas/asvs-claude-skill.git
 ```
 
 ```bash
-cp -r asvs-claude-skill/skills/asvs-review ~/.claude/skills/
+cp -r asvs-claude-skill/skills/owasp-application-security-verification-standard ~/.claude/skills/
 ```
 
 ### Claude.ai / Claude Desktop
 
-Zip the `skills/asvs-review` folder and upload it under **Settings → Capabilities → Skills**.
+Zip the `skills/owasp-application-security-verification-standard` folder and upload it under **Settings → Capabilities → Skills**.
 
 ## Usage
 
@@ -47,7 +47,7 @@ Just ask; the skill triggers on ASVS and security-review requests:
 The script needs only Python 3.8+ and works standalone:
 
 ```bash
-cd skills/asvs-review
+cd skills/owasp-application-security-verification-standard
 python3 scripts/asvs_lookup.py --stats                      # counts per chapter and level
 python3 scripts/asvs_lookup.py --id 8.2.2                   # one requirement
 python3 scripts/asvs_lookup.py --chapter 6 --level 1        # V6 checklist, L1 only
@@ -65,7 +65,7 @@ python3 scripts/asvs_lookup.py --level 2 --format csv > asvs-l2.csv
 
 ```
 .claude-plugin/            plugin + marketplace manifests
-skills/asvs-review/
+skills/owasp-application-security-verification-standard/
   SKILL.md                 workflow, level guide, quick map, report format
   scripts/asvs_lookup.py   requirement search / checklist export
   references/              official ASVS 5.0.0 chapters V1–V17 + crypto appendix
@@ -73,6 +73,6 @@ skills/asvs-review/
 
 ## License and attribution
 
-The ASVS requirement text in `skills/asvs-review/references/` is © OWASP Foundation, from [OWASP/ASVS](https://github.com/OWASP/ASVS) tag `v5.0.0`, used unmodified under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository, including the skill instructions and script, is distributed under the same license (see [LICENSE](LICENSE)).
+The ASVS requirement text in `skills/owasp-application-security-verification-standard/references/` is © OWASP Foundation, from [OWASP/ASVS](https://github.com/OWASP/ASVS) tag `v5.0.0`, used unmodified under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository, including the skill instructions and script, is distributed under the same license (see [LICENSE](LICENSE)).
 
 This is a community project and is not affiliated with or endorsed by OWASP.

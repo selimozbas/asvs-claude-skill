@@ -1,9 +1,9 @@
 ---
-name: asvs-review
+name: owasp-application-security-verification-standard
 description: Use when reviewing code, a diff, an API, or an architecture against OWASP ASVS 5.0, when asked for an ASVS compliance check, gap analysis, or Level 1/2/3 checklist, when citing ASVS requirement IDs (e.g. 8.2.2, v5.0.0-6.2.1), or when implementing authentication, sessions, authorization, JWT/OAuth/OIDC, cryptography, file upload, input handling, security headers, logging, or secrets management and the user wants it ASVS-aligned.
 ---
 
-# ASVS 5.0 Review
+# OWASP Application Security Verification Standard (ASVS) 5.0
 
 ## Overview
 
