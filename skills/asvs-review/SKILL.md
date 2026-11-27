@@ -15,25 +15,25 @@ OWASP Application Security Verification Standard 5.0.0 (May 2025) has 345 requir
 
 | Level | Meaning | Use for |
 | --- | --- | --- |
-| L1 | 70 reqs. Minimum baseline, mostly testable from outside | Every application |
-| L2 | +183 reqs (253 total). Standard for apps handling sensitive data, auth, money | Most business applications — default target |
-| L3 | +92 reqs (345 total). Defense in depth, high assurance | Critical systems: finance, health, safety, high-value targets |
+| L1 | 70 reqs. First layer of defense against common attacks; not necessarily verifiable black-box | Every application; minimum starting point |
+| L2 | +183 reqs (253 total). Less common attacks, stronger protections | What most applications should strive for — default target |
+| L3 | +92 reqs (345 total). Defense in depth, hard-to-implement controls | Apps that must show the highest assurance (e.g. online banking) |
 
 Levels are cumulative: "L2 compliant" means all L1 and L2 requirements. If the user gives no target, use **L2** and say so.
 
 ## Workflow
 
-1. **Scope.** Determine target level and which chapters apply. Skip chapters for tech that is absent (no WebRTC → skip V17; not an authorization server → skip V10.4–V10.7; no OAuth at all → skip V10).
+1. **Scope.** Determine target level and which chapters apply. Skip chapters for tech that is absent (no WebRTC → skip V17; no OAuth/OIDC at all → skip V10). Within V10, keep only the roles the app plays: V10.1 always; V10.2 OAuth client; V10.3 API accepting access tokens; V10.5 OIDC login (plus V10.2); V10.4 and V10.7 only for an authorization server; V10.6 only for an OpenID Provider (plus V10.4).
 2. **Read the code** and note each security-relevant behavior with file:line.
-3. **Map each behavior to requirements** using the Quick Map below as a starting point, then confirm the exact wording and level:
+3. **Map each behavior to requirements** using the Quick Map below as a starting point, then confirm the exact wording and level with the lookup script. Paths in this skill are relative to this skill's base directory (where this SKILL.md lives, usually not the current working directory), so call the script by its full path:
    ```bash
-   python3 scripts/asvs_lookup.py --id 8.2.2 --id 9.1.2      # exact requirements
-   python3 scripts/asvs_lookup.py --grep redirect --grep ssrf # keyword search (OR)
-   python3 scripts/asvs_lookup.py --chapter 6 --level 2      # chapter checklist up to a level
-   python3 scripts/asvs_lookup.py --section 3.4              # one section
-   python3 scripts/asvs_lookup.py --level 1 --format csv     # full checklist export
+   python3 <skill-dir>/scripts/asvs_lookup.py --id 8.2.2 --id 9.1.2      # exact requirements
+   python3 <skill-dir>/scripts/asvs_lookup.py --grep redirect --grep ssrf # keyword search (OR)
+   python3 <skill-dir>/scripts/asvs_lookup.py --chapter 6 --level 2      # chapter checklist up to a level
+   python3 <skill-dir>/scripts/asvs_lookup.py --section 3.4              # one section
+   python3 <skill-dir>/scripts/asvs_lookup.py --level 1 --format csv     # full checklist export
    ```
-   Run from the skill directory. For the surrounding context of a section (control objective, notes, references), read the chapter file in `references/`.
+   An ID that does not exist is reported on stderr with exit status 1 — drop it rather than citing it. For the surrounding context of a section (control objective, notes, references), read the chapter file in `references/`.
 4. **Check the relevant chapter checklists for gaps**, not just the bugs you spotted: missing controls (no rate limiting, no security logging, no CSP) are findings too. For a typical web app or API, the highest-yield sections are 1.2, 3.3–3.5, 5.2–5.3, 6.3, 7.2–7.4, 8.2, 9.1–9.2, 11.4, 13.3, 15.3 and 16.3 — check those first with `--section`, then the rest of the in-scope chapters. Pass several `--id`/`--section` flags in one call rather than one call each.
 5. **Report** in the format below.
 
@@ -121,8 +121,8 @@ Starting points only. Confirm with `asvs_lookup.py` before citing.
 | Passwords/tokens written to logs | 16.2.5 (L2) |
 | Exception path that fails open | 16.5.3 (L2) |
 | Vulnerable/outdated dependency | 15.2.1 (L1) |
-| OAuth redirect URI not exact-match | 10.4.1 (L1) |
-| OAuth without PKCE / state | 10.2.1 (L2); search `--grep PKCE` |
+| Authorization server: redirect URI not exact-match | 10.4.1 (L1) |
+| OAuth client without PKCE / state | 10.2.1 (L2); search `--grep PKCE` |
 
 ## Report Format
 
@@ -142,7 +142,7 @@ Produce the report in this shape:
    - **Requirement above the target level** → include only if it is clearly violated, with `L` set to its real level and "(above target)" in the Finding column. It does not count toward the verdict.
    - **Requirement that can't be evaluated because the whole control is missing** (e.g. log-injection encoding when there is no logging) → not a separate finding; mention it in the Fix of the finding for the missing control.
 3. **Not verifiable from code** — requirements in scope that depend on deployment, infrastructure or documentation (TLS config, HSTS at the proxy, secrets vault, documented policies like 6.1.1, 8.1.1, 15.1.1). List the IDs so the user can check them.
-4. **Verdict** — whether the target level is met; if not, the failing requirement IDs grouped by level (L1, then L2), each ID counted once.
+4. **Verdict** — whether the target level is met; if not, the failing requirement IDs grouped by level (lowest first), each ID counted once.
 
 When the user asks for a fix rather than a review, implement it and name the requirement(s) it satisfies.
 
@@ -159,4 +159,4 @@ When the user asks for a fix rather than a review, implement it and name the req
 
 ## Source and License
 
-Requirement text in `references/` is the unmodified OWASP ASVS 5.0.0 (tag `v5.0.0` of github.com/OWASP/ASVS), © OWASP Foundation, licensed CC BY-SA 4.0.
+Requirement text in `references/` is the unmodified OWASP ASVS 5.0.0 text (tag `v5.0.0` of github.com/OWASP/ASVS; only the file names were changed), © OWASP Foundation, licensed CC BY-SA 4.0.

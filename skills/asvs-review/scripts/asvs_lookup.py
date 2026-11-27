@@ -7,6 +7,10 @@ Examples:
   python3 asvs_lookup.py --grep jwt --grep token
   python3 asvs_lookup.py --level 2 --format csv > checklist.csv
   python3 asvs_lookup.py --stats
+
+IDs may be written as 8.2.2, V8.2.2 or v5.0.0-8.2.2. Repeated flags of the
+same kind are OR-ed; different kinds of filter are AND-ed. Unknown --id values
+are reported on stderr and make the exit status 1.
 """
 import argparse
 import csv
@@ -18,6 +22,12 @@ REF_DIR = Path(__file__).resolve().parent.parent / "references"
 ROW = re.compile(r"^\|\s*\*\*(\d+\.\d+\.\d+)\*\*\s*\|\s*(.*?)\s*\|\s*([123])\s*\|\s*$")
 CHAPTER = re.compile(r"^# (V\d+) (.+)$")
 SECTION = re.compile(r"^## (V\d+\.\d+) (.+)$")
+MD_ESCAPE = re.compile(r"\\([!-/:-@\[-`{-~])")
+ID_PREFIX = re.compile(r"^(?:v\d+\.\d+\.\d+-)?v?", re.IGNORECASE)
+
+
+def normalize(value):
+    return ID_PREFIX.sub("", value.strip())
 
 
 def load():
@@ -35,7 +45,8 @@ def load():
                     "level": int(m.group(3)),
                     "chapter": chapter,
                     "section": section,
-                    "description": m.group(2).replace("\\|", "|"),
+                    "markdown": m.group(2),
+                    "description": MD_ESCAPE.sub(r"\1", m.group(2)),
                     "file": path.name,
                 })
     reqs.sort(key=lambda r: tuple(int(x) for x in r["id"].split(".")))
@@ -68,10 +79,14 @@ def main():
         print(f"| **All** | {n[0]} | {n[1]} | {n[2]} | {len(reqs)} |")
         return
 
-    ids = {i.upper().lstrip("V") for i in a.id}
-    chapters = {c.upper().lstrip("V") for c in a.chapter}
-    sections = {s.upper().lstrip("V") for s in a.section}
+    ids = {normalize(i) for i in a.id}
+    chapters = {normalize(c) for c in a.chapter}
+    sections = {normalize(s) for s in a.section}
     words = [w.lower() for w in a.grep]
+
+    unknown = sorted(ids - {r["id"] for r in reqs})
+    if unknown:
+        print(f"unknown ASVS 5.0 requirement id(s): {', '.join(unknown)}", file=sys.stderr)
 
     out = [
         r for r in reqs
@@ -95,9 +110,11 @@ def main():
             if r["section"] != section:
                 section = r["section"]
                 print(f"\n### {section}\n\n| ID | L | Requirement |\n| --- | :-: | --- |")
-            desc = r["description"].replace("|", "\\|")
-            print(f"| {r['id']} | {r['level']} | {desc} |")
+            print(f"| {r['id']} | {r['level']} | {r['markdown']} |")
         print(f"\n_{len(out)} requirement(s)_")
+
+    if unknown:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

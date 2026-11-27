@@ -10,7 +10,7 @@
       "name": "asvs",
       "source": "./",
       "description": "OWASP ASVS 5.0 code review and implementation guidance skill.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
