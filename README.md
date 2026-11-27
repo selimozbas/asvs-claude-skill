@@ -19,6 +19,24 @@ claude plugin marketplace add selimozbas/asvs-claude-skill
 claude plugin install owasp-application-security-verification-standard@owasp-application-security-verification-standard
 ```
 
+#### Upgrading from `asvs` (v1.0.x)
+
+The plugin was renamed from `asvs` to `owasp-application-security-verification-standard`. Remove the old install, then run the two commands above:
+
+```bash
+claude plugin uninstall asvs@asvs-claude-skill
+```
+
+```bash
+claude plugin marketplace remove asvs-claude-skill
+```
+
+If you copied the skill manually before, also delete the old folder:
+
+```bash
+rm -rf ~/.claude/skills/asvs-review
+```
+
 ### Claude Code (manual)
 
 ```bash
