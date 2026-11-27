@@ -1,5 +1,5 @@
 {
-  "name": "asvs-claude-skill",
+  "name": "owasp-application-security-verification-standard",
   "description": "OWASP ASVS 5.0 security review skill for Claude Code",
   "owner": {
     "name": "Selim Ozbas",
@@ -10,7 +10,7 @@
       "name": "owasp-application-security-verification-standard",
       "source": "./",
       "description": "OWASP ASVS 5.0 code review and implementation guidance skill.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ]
 }
