@@ -1,0 +1,16 @@
+{
+  "name": "asvs-claude-skill",
+  "description": "OWASP ASVS 5.0 security review skill for Claude Code",
+  "owner": {
+    "name": "Selim Ozbas",
+    "url": "https://github.com/selimozbas"
+  },
+  "plugins": [
+    {
+      "name": "asvs",
+      "source": "./",
+      "description": "OWASP ASVS 5.0 code review and implementation guidance skill.",
+      "version": "1.0.0"
+    }
+  ]
+}

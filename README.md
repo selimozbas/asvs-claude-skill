@@ -1,0 +1,89 @@
+# ASVS Skill for Claude
+
+A Claude skill that reviews code and guides implementation against the **[OWASP Application Security Verification Standard (ASVS) 5.0](https://github.com/OWASP/ASVS)**.
+
+- All **345 requirements** across the 17 ASVS 5.0 chapters, bundled verbatim from the official `v5.0.0` release
+- **Level-scoped reviews** (L1 / L2 / L3) with a code-pattern → requirement quick map
+- A small **lookup script** so Claude cites exact, verified requirement IDs instead of recalling them from memory (ASVS 5.0 renumbered everything from 4.0.3)
+- A consistent **report format**: findings with `v5.0.0-x.y.z` IDs, file:line, fixes, plus requirements that can't be verified from code
+
+## Install
+
+### Claude Code (plugin)
+
+```bash
+claude plugin marketplace add selimozbas/asvs-claude-skill
+```
+
+```bash
+claude plugin install asvs@asvs-claude-skill
+```
+
+### Claude Code (manual)
+
+```bash
+git clone https://github.com/selimozbas/asvs-claude-skill.git
+```
+
+```bash
+cp -r asvs-claude-skill/skills/asvs-review ~/.claude/skills/
+```
+
+### Claude.ai / Claude Desktop
+
+Zip the `skills/asvs-review` folder and upload it under **Settings → Capabilities → Skills**.
+
+## Usage
+
+Just ask; the skill triggers on ASVS and security-review requests:
+
+- "Review `src/auth/` against ASVS Level 2"
+- "Is this JWT handling ASVS compliant?"
+- "Give me the ASVS L1 checklist for file uploads as CSV"
+- "Implement password reset following ASVS 5.0"
+
+### Lookup script
+
+The script needs only Python 3.8+ and works standalone:
+
+```bash
+cd skills/asvs-review
+python3 scripts/asvs_lookup.py --stats                      # counts per chapter and level
+python3 scripts/asvs_lookup.py --id 8.2.2                   # one requirement
+python3 scripts/asvs_lookup.py --chapter 6 --level 1        # V6 checklist, L1 only
+python3 scripts/asvs_lookup.py --grep jwt --grep token      # keyword search
+python3 scripts/asvs_lookup.py --level 2 --format csv > asvs-l2.csv
+```
+
+| Level | Requirements | Typical use |
+| --- | ---: | --- |
+| L1 | 70 | Baseline for every application |
+| L2 | 253 (cumulative) | Most business applications |
+| L3 | 345 (cumulative) | High-assurance / critical systems |
+
+## Layout
+
+```
+.claude-plugin/            plugin + marketplace manifests
+skills/asvs-review/
+  SKILL.md                 workflow, level guide, quick map, report format
+  scripts/asvs_lookup.py   requirement search / checklist export
+  references/              official ASVS 5.0.0 chapters V1–V17 + crypto appendix
+```
+
+## Türkçe
+
+Bu repo, **OWASP ASVS 5.0** standardını bir Claude skill'ine dönüştürür. Claude'dan kodunuzu ASVS'ye göre incelemesini istediğinizde (ör. *"src/api klasörünü ASVS Level 2'ye göre incele"*), skill:
+
+1. Hedef seviyeyi (varsayılan L2) ve kapsamdaki bölümleri belirler,
+2. Kodu okuyup bulguları gerçek ASVS 5.0 gereksinim ID'leriyle eşleştirir (ID'ler ezberden değil, `asvs_lookup.py` ile doğrulanır),
+3. Kodda olmayan ama gereken kontrolleri (rate limiting, güvenlik loglaması, CSP vb.) eksik olarak raporlar,
+4. Koddan doğrulanamayan (altyapı/dokümantasyon) gereksinimleri ayrıca listeler.
+
+Kurulum için yukarıdaki **Install** bölümündeki komutları kullanın.
+
+## License and attribution
+
+The ASVS requirement text in `skills/asvs-review/references/` is © OWASP Foundation, from [OWASP/ASVS](https://github.com/OWASP/ASVS) tag `v5.0.0`, used unmodified under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository, including the skill instructions and script, is distributed under the same license (see [LICENSE](LICENSE)).
+
+This is a community project and is not affiliated with or endorsed by OWASP.
